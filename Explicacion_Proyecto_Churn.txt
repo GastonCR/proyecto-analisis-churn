@@ -1,0 +1,96 @@
+
+PROYECTO DE ANÁLISIS DE DATOS - PREDICCIÓN DE CHURN (BAJA DE CLIENTES)
+====================================================================
+
+Objetivo del Proyecto
+---------------------
+El propósito fue construir un flujo de análisis de datos completo para predecir la baja de clientes
+(churn) en una empresa de servicios por suscripción. La meta principal es identificar los clientes
+con mayor riesgo de darse de baja y entender los factores (drivers) que influyen en esa decisión,
+para poder diseñar estrategias de retención que generen un retorno positivo de la inversión (ROI).
+
+Contenido del Proyecto
+----------------------
+1. **Generación de dataset sintético**
+   - Se creó un conjunto de datos artificial con 12,000 clientes.
+   - Variables incluidas: tipo de plan, contrato, región, método de pago, antigüedad,
+     actividad en la app, tickets de soporte, facturas en mora, Net Promoter Score (NPS),
+     cargos mensuales y descuentos, entre otras.
+   - La variable objetivo es `churn` (1 = cliente se dio de baja, 0 = cliente activo).
+
+2. **Exploración inicial**
+   - Se definió un diccionario de datos con la descripción de cada variable.
+   - Se verificó la calidad: valores nulos, duplicados, tipos de datos y rangos válidos.
+   - Se analizaron KPIs de negocio: tasa global de churn, ARPU por plan, tasa de mora.
+
+3. **Análisis exploratorio (EDA)**
+   - Se realizaron histogramas y gráficos de barras para estudiar la distribución de variables
+     numéricas y categóricas en relación al churn.
+   - Se generó una matriz de correlación para identificar relaciones entre variables y la variable
+     objetivo.
+
+4. **Preparación de datos**
+   - Se separaron las features (X) de la variable objetivo (y).
+   - Se dividió el dataset en entrenamiento (80%) y prueba (20%).
+   - Se creó un pipeline de preprocesamiento:
+     - Estandarización de variables numéricas.
+     - One-Hot Encoding para variables categóricas.
+
+5. **Modelado**
+   - Modelos probados:
+     * DummyClassifier (baseline)
+     * Regresión Logística
+     * Random Forest
+   - Validación con 5-fold cross-validation usando ROC-AUC como métrica principal.
+   - Se seleccionó Random Forest por mejor desempeño.
+
+6. **Evaluación en test**
+   - Se evaluaron métricas: Accuracy, Precision, Recall, F1 y ROC-AUC.
+   - Se generaron matrices de confusión y curvas ROC y Precision-Recall.
+
+7. **Interpretabilidad**
+   - Se calcularon importancias de variables con el método de permutación.
+   - Se realizaron Partial Dependence Plots (PDP) para variables clave como
+     `tenure_months`, `effective_charge`, `nps` y `support_tickets_90d`.
+   - Insights: contratos mensuales, baja actividad en la app, facturas en mora
+     y tickets de soporte altos aumentan el riesgo de churn.
+
+8. **Optimización de umbral y ROI**
+   - Se simuló un escenario de negocio:
+     * Costo de contactar un cliente: ARS 800
+     * Probabilidad de aceptación de oferta: 25%
+     * Ingreso salvado por cliente retenido: ARS 18,000
+   - Se calculó el umbral de probabilidad que maximiza el beneficio esperado.
+   - Se graficó el beneficio esperado en función del umbral de clasificación.
+
+9. **Recomendaciones de negocio**
+   - Incentivar contratos de mayor plazo (trimestral/anual).
+   - Programas de engagement para aumentar uso de la app.
+   - Atención prioritaria para clientes con muchos tickets de soporte.
+   - Bonificar adhesión al débito automático.
+   - Migración de clientes Basic a planes superiores con beneficios.
+
+10. **Exportación del modelo**
+    - Se guardó el modelo Random Forest entrenado en formato `.joblib`.
+    - Se definió una función de predicción que recibe un nuevo dataframe y devuelve
+      la probabilidad de churn.
+
+11. **Gobernanza y ética**
+    - Se evitó el uso de variables sensibles (género, raza, religión).
+    - Se recomendó almacenar datos de forma segura y auditar desempeño por segmentos
+      para reducir sesgos.
+    - Se planteó monitoreo de drift y reentrenamiento periódico.
+
+12. **Reproducibilidad**
+    - Se fijó semilla aleatoria (`RANDOM_STATE=42`).
+    - Se documentaron versiones de librerías.
+    - El notebook funciona con el CSV adjunto (`datos_churn.csv`).
+
+Conclusión
+----------
+El proyecto permite predecir clientes en riesgo de churn con un enfoque end-to-end:
+desde la generación y exploración de datos, hasta el modelado, interpretabilidad y
+simulación de ROI. Además, incluye recomendaciones prácticas para el negocio y
+consideraciones éticas para un despliegue responsable.
+
+Este documento resume las acciones realizadas y el valor agregado del análisis.
